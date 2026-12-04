@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cacao Royale — Luxury Handcrafted Chocolates</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cocoa: {
+              950: '#160B06',
+              900: '#24120A',
+              800: '#3A1D10',
+              700: '#532A18',
+              600: '#6E3921',
+              100: '#F5ECE6',
+              50: '#FBF7F4',
+            },
+            gold: {
+              600: '#B88928',
+              500: '#D4A338',
+              400: '#E5BC5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cocoa-50 text-cocoa-950 font-sans antialiased selection:bg-gold-500 selection:text-cocoa-950">
+
+  <!-- Toast Notification Container (Replaces native alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Responsive Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cocoa-950/95 backdrop-blur-md text-cocoa-50 border-b border-cocoa-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-cocoa-950 shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-cubes-stacked text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white">Cacao Royale</span>
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400">Artisan Chocolatier</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="text-sm font-medium text-cocoa-100 hover:text-gold-400 transition-colors">Home</a>
+          <a href="#categories" class="text-sm font-medium text-cocoa-100 hover:text-gold-400 transition-colors">Categories</a>
+          <a href="#products" class="text-sm font-medium text-cocoa-100 hover:text-gold-400 transition-colors">Products</a>
+          <a href="#contact" class="text-sm font-medium text-cocoa-100 hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCartModal(true)" aria-label="Open Shopping Cart" class="relative p-3 rounded-xl bg-cocoa-800 hover:bg-cocoa-700 text-gold-400 transition-colors flex items-center gap-2 border border-cocoa-700">
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <span class="hidden sm:inline text-sm font-semibold text-white">Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-cocoa-950 bg-gold-400 rounded-full">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl bg-cocoa-800 text-cocoa-100 hover:text-gold-400 focus:outline-none">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cocoa-900 border-t border-cocoa-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-cocoa-100 hover:bg-cocoa-800 hover:text-gold-400">Home</a>
+      <a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-cocoa-100 hover:bg-cocoa-800 hover:text-gold-400">Categories</a>
+      <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-cocoa-100 hover:bg-cocoa-800 hover:text-gold-400">Products</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-cocoa-100 hover:bg-cocoa-800 hover:text-gold-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cocoa-950 via-cocoa-900 to-cocoa-800 text-white py-16 sm:py-24">
+    <!-- Subtle Decorative Background Glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cocoa-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cocoa-800/80 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+            <i class="fa-solid fa-award"></i> Single-Origin Bean to Bar • Vadodara
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            Velvety <span class="text-gold-400 italic">Dark Cocoa</span> &amp; Handcrafted Truffles
+          </h1>
+          <p class="text-cocoa-100/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Experience pure indulgence crafted in small batches using roasted Idukki cacao beans, rich Belgian couverture, roasted Himalayan nuts, and aromatic spices.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-cocoa-950 font-bold text-sm uppercase tracking-wider shadow-lg shadow-gold-600/20 transition-all text-center">
+              Explore 10 Creations
+            </a>
+            <button onclick="filterProducts('Dark Chocolate'); document.getElementById('categories').scrollIntoView({behavior: 'smooth'});" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cocoa-800/90 hover:bg-cocoa-700 text-white border border-cocoa-600 font-semibold text-sm uppercase tracking-wider transition-all text-center">
+              Shop Dark Chocolate
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Real Chocolate Photo -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md bg-gradient-to-b from-cocoa-800/60 to-cocoa-950/90 p-3 sm:p-4 rounded-3xl border border-gold-500/30 shadow-2xl overflow-hidden group">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+              <img 
+                src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=900&q=85" 
+                alt="Handcrafted 85% Intense Dark Chocolate Bars and Cocoa" 
+                onerror="this.onerror=null; this.src='https://placehold.co/900x675/24120A/E5BC5E?text=Cacao+Royale+Dark+Chocolate';"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-cocoa-950/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <div>
+                  <span class="block font-serif text-lg font-bold text-gold-400">85% Intense Dark</span>
+                  <span class="block text-[11px] uppercase tracking-widest text-cocoa-100">Single-Origin Malabar Cacao</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-gold-500 text-cocoa-950 text-xs font-bold shadow">Pure Craft</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories & Products Section -->
+  <main id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Curated Collection</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-950 mt-2">Explore Our Signature Chocolates</h2>
+      <p class="text-cocoa-700 mt-3 text-sm sm:text-base">
+        Select a category below to filter our 10 handcrafted creations, including our signature intense Dark Chocolate range.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="category-tabs" role="tablist" aria-label="Chocolate Categories" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+      <button onclick="filterProducts('All')" data-category="All" class="category-tab active px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-sm bg-cocoa-900 text-gold-400 border border-cocoa-900">
+        All Chocolates (10)
+      </button>
+      <button onclick="filterProducts('Dark Chocolate')" data-category="Dark Chocolate" class="category-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-cocoa-800 hover:bg-cocoa-100 border border-cocoa-200">
+        Dark Chocolate (3)
+      </button>
+      <button onclick="filterProducts('Milk Chocolate')" data-category="Milk Chocolate" class="category-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-cocoa-800 hover:bg-cocoa-100 border border-cocoa-200">
+        Milk Chocolate (3)
+      </button>
+      <button onclick="filterProducts('White Chocolate')" data-category="White Chocolate" class="category-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-cocoa-800 hover:bg-cocoa-100 border border-cocoa-200">
+        White Chocolate (2)
+      </button>
+      <button onclick="filterProducts('Assorted & Nuts')" data-category="Assorted & Nuts" class="category-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-cocoa-800 hover:bg-cocoa-100 border border-cocoa-200">
+        Assorted &amp; Nuts (2)
+      </button>
+    </div>
+
+    <!-- Active Filter Status Bar -->
+    <div id="products" class="flex flex-col sm:flex-row justify-between items-center bg-white px-5 py-3.5 rounded-2xl border border-cocoa-200/80 shadow-sm mb-8 gap-2">
+      <p class="text-sm text-cocoa-800 font-medium">
+        Showing <span id="visible-count" class="font-bold text-cocoa-950">10</span> creations in <span id="active-category-label" class="font-bold text-gold-600">All Chocolates</span>
+      </p>
+      <div class="text-xs text-cocoa-600 flex items-center gap-2">
+        <i class="fa-solid fa-snowflake text-gold-600"></i> Insulated cold-pack delivery across India
+      </div>
+    </div>
+
+    <!-- 10 Product Cards Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Cards are dynamically rendered by JavaScript so all 10 cards & filters stay 100% synchronized -->
+    </div>
+  </main>
+
+  <!-- Contact Us Section -->
+  <section id="contact" class="bg-cocoa-950 text-cocoa-50 py-16 sm:py-24 border-t border-cocoa-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Store Details (Vadodara, Gujarat) -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Visit Our Boutique</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Get in Touch</h2>
+            <p class="text-cocoa-100/80 mt-3 text-sm sm:text-base leading-relaxed">
+              Planning bespoke wedding hampers, corporate gifting, or craving freshly tempered dark chocolate? Reach out to our Vadodara chocolatier studio.
+            </p>
+          </div>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cocoa-900/90 border border-cocoa-800">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-base">Flagship Boutique &amp; Kitchen</h3>
+                <p class="text-sm text-cocoa-100/80 mt-1">14, Heritage Plaza, R.C. Dutt Road, Alkapuri, Vadodara, Gujarat 390007</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cocoa-900/90 border border-cocoa-800">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-phone text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-base">Phone &amp; Custom Orders</h3>
+                <p class="text-sm text-cocoa-100/80 mt-1">+91 265 234 8890 &bull; +91 98250 74120</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cocoa-900/90 border border-cocoa-800">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-clock text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-base">Boutique Hours</h3>
+                <p class="text-sm text-cocoa-100/80 mt-1">Mon – Sun: 10:30 AM – 10:00 PM IST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-cocoa-900 p-6 sm:p-10 rounded-3xl border border-cocoa-800 shadow-2xl">
+            <h3 class="font-serif text-2xl font-bold text-white mb-2">Send Us a Message</h3>
+            <p class="text-sm text-cocoa-100/75 mb-6">Fill out the form below and our master chocolatier team will reply within 2 hours.</p>
+
+            <!-- Confirmation Banner (Hidden until submitted) -->
+            <div id="contact-confirmation" class="hidden mb-6 p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-xl mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white text-sm">Thank you! Your message has been received.</p>
+                <p id="contact-confirmation-detail" class="text-xs text-emerald-200/90 mt-1"></p>
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-cocoa-100 mb-2">Full Name *</label>
+                  <input type="text" id="contact-name" placeholder="e.g. Aarav Patel" class="w-full px-4 py-3.5 rounded-xl bg-cocoa-950 border border-cocoa-700 text-white placeholder-cocoa-600 focus:outline-none focus:border-gold-400 transition-colors">
+                  <p id="error-name" class="hidden text-xs text-rose-400 mt-1.5"></p>
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-cocoa-100 mb-2">Email Address *</label>
+                  <input type="email" id="contact-email" placeholder="e.g. aarav@example.com" class="w-full px-4 py-3.5 rounded-xl bg-cocoa-950 border border-cocoa-700 text-white placeholder-cocoa-600 focus:outline-none focus:border-gold-400 transition-colors">
+                  <p id="error-email" class="hidden text-xs text-rose-400 mt-1.5"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-cocoa-100 mb-2">Your Message or Gift Inquiry *</label>
+                <textarea id="contact-message" rows="4" placeholder="Tell us about your favorite chocolates or custom hamper requirements..." class="w-full px-4 py-3.5 rounded-xl bg-cocoa-950 border border-cocoa-700 text-white placeholder-cocoa-600 focus:outline-none focus:border-gold-400 transition-colors"></textarea>
+                <p id="error-message" class="hidden text-xs text-rose-400 mt-1.5"></p>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-cocoa-950 font-bold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-16 pt-8 border-t border-cocoa-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cocoa-100/60">
+        <p>&copy; 2026 Cacao Royale Artisan Chocolates, Vadodara. All rights reserved.</p>
+        <p>Handcrafted with 100% Pure Cocoa Butter &bull; No Vegetable Fats</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Shopping Cart & Quick Order Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div onclick="toggleCartModal(false)" class="fixed inset-0 bg-cocoa-950/80 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4">
+      <div class="relative w-full max-w-lg rounded-3xl bg-white text-cocoa-950 shadow-2xl border border-cocoa-200 overflow-hidden z-10">
+        <!-- Modal Header -->
+        <div class="bg-cocoa-950 text-white px-6 py-5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-bag-shopping text-gold-400 text-xl"></i>
+            <h3 id="modal-title" class="font-serif text-xl font-bold">Your Chocolate Box</h3>
+          </div>
+          <button onclick="toggleCartModal(false)" aria-label="Close Cart" class="p-2 rounded-xl text-cocoa-100 hover:bg-cocoa-800 hover:text-white transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="p-6 max-h-80 overflow-y-auto divide-y divide-cocoa-100">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cart Footer & Checkout -->
+        <div id="cart-footer" class="bg-cocoa-50 px-6 py-5 border-t border-cocoa-200 space-y-4">
+          <div class="flex justify-between items-center text-base font-bold text-cocoa-950">
+            <span>Total Amount (incl. GST)</span>
+            <span id="cart-total" class="text-xl text-cocoa-900 font-serif">₹0</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="clearCart()" class="px-4 py-3 rounded-xl border border-cocoa-300 text-cocoa-700 hover:bg-cocoa-100 text-sm font-semibold transition-colors">
+              Clear Box
+            </button>
+            <button onclick="placeOrder()" class="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-cocoa-900 to-cocoa-800 hover:from-cocoa-800 hover:to-cocoa-700 text-gold-400 font-bold text-sm uppercase tracking-wider shadow-md transition-all">
+              Complete Order &bull; Cash / UPI
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Vanilla JavaScript Application Logic -->
+  <script>
+    // 1. Complete Catalog of 10 Artisan Chocolate Products with Real High-Resolution Photography
+    // Includes 3 clearly styled, prominent Dark Chocolate cards, 3 Milk, 2 White, and 2 Assorted & Nuts
+    const productsData = [
+      {
+        id: 1,
+        name: "85% Single-Origin Malabar Dark",
+        category: "Dark Chocolate",
+        price: 450,
+        weight: "100g Bar",
+        badge: "Bestseller Dark",
+        image: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=800&q=80",
+        description: "Intense, velvety 85% dark cacao roasted in small batches with deep espresso and toasted nib undertones."
+      },
+      {
+        id: 2,
+        name: "72% Dark Sea Salt & Caramel",
+        category: "Dark Chocolate",
+        price: 520,
+        weight: "120g Bar",
+        badge: "Chef's Dark",
+        image: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80",
+        description: "Rich 72% dark couverture infused with flaky Gujarat sea salt crystals and slow-cooked burnt caramel."
+      },
+      {
+        id: 3,
+        name: "78% Dark Roasted Espresso Truffle",
+        category: "Dark Chocolate",
+        price: 640,
+        weight: "9 Pcs Box",
+        badge: "Intense Cocoa",
+        image: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=800&q=80",
+        description: "Decadent 78% dark ganache truffles infused with Chikmagalur Arabica espresso and dusted in raw Dutch cocoa."
+      },
+      {
+        id: 4,
+        name: "Alpine Silk Hazelnut Milk Bar",
+        category: "Milk Chocolate",
+        price: 390,
+        weight: "100g Bar",
+        badge: "Creamy Classic",
+        image: "https://images.unsplash.com/photo-1623660053975-cf75a8be0908?auto=format&fit=crop&w=800&q=80",
+        description: "38% creamy milk chocolate blended with slow-roasted Piedmont hazelnut paste for a melt-in-mouth finish."
+      },
+      {
+        id: 5,
+        name: "Belgian Milk Butterscotch Crunch",
+        category: "Milk Chocolate",
+        price: 420,
+        weight: "110g Bar",
+        badge: "Crunchy Favorite",
+        image: "https://images.unsplash.com/photo-1582176604856-e824b4736522?auto=format&fit=crop&w=800&q=80",
+        description: "Smooth milk couverture studded with golden caramelized butterscotch pearls and a hint of vanilla bean."
+      },
+      {
+        id: 6,
+        name: "Spiced Chai & Cardamom Milk",
+        category: "Milk Chocolate",
+        price: 460,
+        weight: "100g Bar",
+        badge: "Indian Craft",
+        image: "https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=800&q=80",
+        description: "Artisanal milk chocolate infused with freshly crushed green cardamom, Assam tea leaves, and cinnamon."
+      },
+      {
+        id: 7,
+        name: "Madagascar Vanilla & Berry White",
+        category: "White Chocolate",
+        price: 480,
+        weight: "100g Bar",
+        badge: "Pure Cocoa Butter",
+        image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=800&q=80",
+        description: "Silky white chocolate crafted with pure cocoa butter, speckled vanilla pods, and tangy freeze-dried raspberries."
+      },
+      {
+        id: 8,
+        name: "Saffron Pistachio Rose White Bar",
+        category: "White Chocolate",
+        price: 550,
+        weight: "110g Bar",
+        badge: "Royal Festive",
+        image: "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=800&q=80",
+        description: "Creamy white couverture topped with Kashmiri kesar strands, Iranian green pistachios, and dried rose petals."
+      },
+      {
+        id: 9,
+        name: "Royal Roasted Almond & Fig Bark",
+        category: "Assorted & Nuts",
+        price: 680,
+        weight: "150g Pack",
+        badge: "Nutty Delight",
+        image: "https://images.unsplash.com/photo-1614088685112-0a760b71a3c8?auto=format&fit=crop&w=800&q=80",
+        description: "Marbled dark and milk chocolate bark loaded with California roasted almonds, Turkish figs, and cranberries."
+      },
+      {
+        id: 10,
+        name: "Grand Assorted Praline Gift Box",
+        category: "Assorted & Nuts",
+        price: 950,
+        weight: "16 Pcs Box",
+        badge: "Luxury Gift",
+        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
+        description: "A curated treasure box uniting 85% dark ganaches, hazelnut milk pralines, and pistachio white truffles."
+      }
+    ];
+
+    // Shopping Cart State
+    let cart = [];
+    let currentCategory = 'All';
+
+    // 2. Real Photography Image Renderer with Smooth Zoom & Fallback Error Handling
+    function generateProductImage(product) {
+      const isDark = product.category === 'Dark Chocolate';
+      const fallbackBg = isDark ? '24120A' : '532A18';
+      const encodedTitle = encodeURIComponent(product.name);
+      const fallbackUrl = `https://placehold.co/800x520/${fallbackBg}/E5BC5E?text=${encodedTitle}`;
+
+      return `
+        <img 
+          src="${product.image}" 
+          alt="${product.name} - ${product.category}" 
+          loading="lazy"
+          onerror="this.onerror=null; this.src='${fallbackUrl}';"
+          class="w-full h-52 object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+        />
+      `;
+    }
+
+    // 3. Render Filtered Product Cards into the Grid
+    function renderProducts(category = 'All') {
+      const grid = document.getElementById('products-grid');
+      const visibleCountEl = document.getElementById('visible-count');
+      const activeLabelEl = document.getElementById('active-category-label');
+
+      const filtered = category === 'All'
+        ? productsData
+        : productsData.filter(item => item.category === category);
+
+      visibleCountEl.textContent = filtered.length;
+      activeLabelEl.textContent = category === 'All' ? 'All Chocolates' : category;
+
+      grid.innerHTML = filtered.map(product => {
+        const isDark = product.category === 'Dark Chocolate';
+        // Give Dark Chocolate cards high-contrast luxury styling so they stand out clearly
+        const cardSurface = isDark
+          ? 'bg-cocoa-900 text-white border-gold-500/40 ring-1 ring-gold-500/20'
+          : 'bg-white text-cocoa-950 border-cocoa-200';
+        const descColor = isDark ? 'text-cocoa-100/80' : 'text-cocoa-700';
+        const priceColor = isDark ? 'text-gold-400' : 'text-cocoa-900';
+        const tagStyle = isDark
+          ? 'bg-gold-500/20 text-gold-400 border border-gold-500/40'
+          : 'bg-cocoa-100 text-cocoa-800 border border-cocoa-200';
+
+        return `
+          <article class="group rounded-3xl overflow-hidden border shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${cardSurface}">
+            <div>
+              <!-- Real Chocolate Photo & Badges -->
+              <div class="relative overflow-hidden bg-cocoa-950">
+                ${generateProductImage(product)}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cocoa-950/90 text-gold-400 border border-gold-500/30 shadow">
+                  ${product.badge}
+                </span>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold backdrop-blur-md bg-black/65 text-white">
+                  ${product.weight}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider backdrop-blur-md bg-cocoa-950/80 text-gold-400 border border-gold-500/30">
+                  ${isDark ? 'DARK' : product.category === 'Milk Chocolate' ? 'MILK' : product.category === 'White Chocolate' ? 'WHITE' : 'GIFT'}
+                </span>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold ${tagStyle}">
+                    ${product.category}
+                  </span>
+                </div>
+                <h3 class="font-serif text-lg font-bold leading-snug mb-2">
+                  ${product.name}
+                </h3>
+                <p class="text-xs sm:text-sm leading-relaxed ${descColor}">
+                  ${product.description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer: INR Price & Actions -->
+            <div class="px-5 pb-5 pt-3 border-t ${isDark ? 'border-cocoa-800' : 'border-cocoa-100'} flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider opacity-70">Price</span>
+                <span class="font-serif text-xl font-bold ${priceColor}">₹${product.price}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="addToCart(${product.id}, false)" class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${isDark ? 'bg-cocoa-800 hover:bg-cocoa-700 text-white border border-cocoa-700' : 'bg-cocoa-100 hover:bg-cocoa-200 text-cocoa-900'}">
+                  + Cart
+                </button>
+                <button onclick="addToCart(${product.id}, true)" class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-cocoa-950 shadow-sm transition-all">
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 4. Category Filter Tab Handler
+    function filterProducts(category) {
+      currentCategory = category;
+
+      // Update Tab Active Visuals
+      const tabs = document.querySelectorAll('.category-tab');
+      tabs.forEach(tab => {
+        if (tab.dataset.category === category) {
+          tab.className = 'category-tab active px-5 py-3 rounded-xl text-sm font-semibold transition-all shadow-sm bg-cocoa-900 text-gold-400 border border-cocoa-900';
+        } else {
+          tab.className = 'category-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-white text-cocoa-800 hover:bg-cocoa-100 border border-cocoa-200';
+        }
+      });
+
+      renderProducts(category);
+    }
+
+    // 5. Shopping Cart & Order Functionality
+    function addToCart(productId, openModalImmediately = false) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.name}" to your box!`);
+
+      if (openModalImmediately) {
+        toggleCartModal(true);
+      }
+    }
+
+    function updateQuantity(productId, delta) {
+      const index = cart.findIndex(item => item.id === productId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      showToast('Your chocolate box has been cleared.');
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total');
+      const footerEl = document.getElementById('cart-footer');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalItems;
+      totalEl.textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+      if (cart.length === 0) {
+        footerEl.classList.add('hidden');
+        container.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-cocoa-100 text-cocoa-600 flex items-center justify-center mx-auto">
+              <i class="fa-solid fa-box-open text-2xl"></i>
+            </div>
+            <p class="font-serif text-lg font-bold text-cocoa-900">Your chocolate box is empty</p>
+            <p class="text-xs text-cocoa-600">Select any of our 10 artisan creations to start building your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+      container.innerHTML = cart.map(item => `
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-gold-600">${item.category}</span>
+            <h4 class="font-serif font-bold text-cocoa-950 text-sm truncate">${item.name}</h4>
+            <p class="text-xs text-cocoa-600">₹${item.price} &times; ${item.qty} = <strong class="text-cocoa-900">₹${(item.price * item.qty).toLocaleString('en-IN')}</strong></p>
+          </div>
+          <div class="flex items-center gap-2 bg-cocoa-50 p-1.5 rounded-xl border border-cocoa-200">
+            <button onclick="updateQuantity(${item.id}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg bg-white hover:bg-cocoa-100 text-cocoa-900 font-bold text-sm shadow-xs">-</button>
+            <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+            <button onclick="updateQuantity(${item.id}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-lg bg-white hover:bg-cocoa-100 text-cocoa-900 font-bold text-sm shadow-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartModal(show) {
+      const modal = document.getElementById('cart-modal');
+      if (show) {
+        updateCartUI();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) return;
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const orderId = 'CR-' + Math.floor(100000 + Math.random() * 900000);
+      cart = [];
+      updateCartUI();
+      toggleCartModal(false);
+      showToast(`Order ${orderId} confirmed (₹${totalAmount.toLocaleString('en-IN')})! Dispatching from Vadodara.`);
+    }
+
+    // 6. Custom Toast Notification System
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-3 bg-cocoa-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/40 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // 7. Mobile Navigation Drawer Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+    }
+
+    // 8. Contact Form Validation & Submission Handler
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const messageInput = document.getElementById('contact-message');
+
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const errorMessage = document.getElementById('error-message');
+      const confirmationBox = document.getElementById('contact-confirmation');
+      const confirmationDetail = document.getElementById('contact-confirmation-detail');
+
+      // Reset previous errors
+      [errorName, errorEmail, errorMessage].forEach(el => el.classList.add('hidden'));
+      confirmationBox.classList.add('hidden');
+
+      let isValid = true;
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const messageVal = messageInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (nameVal.length < 2) {
+        errorName.textContent = 'Please enter your full name (at least 2 characters).';
+        errorName.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!emailRegex.test(emailVal)) {
+        errorEmail.textContent = 'Please enter a valid email address.';
+        errorEmail.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (messageVal.length < 10) {
+        errorMessage.textContent = 'Please enter a message of at least 10 characters.';
+        errorMessage.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Show confirmation banner & toast
+      confirmationDetail.textContent = `We have logged your inquiry under ${nameVal} (${emailVal}) and will contact you shortly.`;
+      confirmationBox.classList.remove('hidden');
+      showToast(`Message sent! Thank you, ${nameVal}.`);
+      this.reset();
+    });
+
+    // Initialize Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts('All');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
